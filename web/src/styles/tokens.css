@@ -1,0 +1,49 @@
+/*
+ * Trayek design tokens. Every colour, type, radius and shadow used by the web app comes from here.
+ * Tailwind v4 turns each --color-*, --font-*, --radius-* and --shadow-* token into utilities
+ * (bg-primary, text-ink, rounded-card, shadow-card), and the same names are plain CSS variables.
+ */
+@theme {
+	--color-primary: #0f4c5c;
+	--color-primary-strong: #0a3742;
+	--color-primary-soft: #e3eef0;
+	--color-primary-line: #b9d3d9;
+	--color-cta: #f28f3b;
+	--color-cta-strong: #d9741f;
+	--color-cta-soft: #fdebd9;
+	--color-cream: #fff8f0;
+	--color-sand: #f3e7d7;
+	--color-line: #e6d8c5;
+	--color-surface: #ffffff;
+	--color-ink: #1b2a33;
+	--color-ink-muted: #4b5b65;
+	--color-ink-faint: #5f6d75;
+	--color-sold: #9aa5ab;
+	--color-held: #f1e3cf;
+	--color-success: #1e7a4c;
+	--color-success-soft: #e2f3ea;
+	--color-warning: #8a5a00;
+	--color-warning-soft: #fff1d6;
+	--color-danger: #b42318;
+	--color-danger-soft: #fde8e6;
+
+	--font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+	--radius-chip: 999px;
+	--radius-seat: 10px;
+	--radius-field: 12px;
+	--radius-card: 16px;
+	--radius-panel: 24px;
+
+	--shadow-card: 0 1px 2px rgb(27 42 51 / 0.06), 0 8px 24px rgb(15 76 92 / 0.08);
+	--shadow-bar: 0 -8px 24px rgb(27 42 51 / 0.1);
+	--shadow-focus: 0 0 0 3px rgb(242 143 59 / 0.45);
+}
+
+:root {
+	--seat-size: 3rem;
+	--seat-gap: 0.5rem;
+	--touch-target: 2.75rem;
+	--page-gutter: 1rem;
+	--content-max: 72rem;
+}

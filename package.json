@@ -1,0 +1,42 @@
+{
+	"name": "trayek-bus-booking",
+	"version": "0.1.0",
+	"private": true,
+	"description": "Leg-aware seat booking for Indonesian intercity bus and shuttle operators, built on Cloudflare Workers, Durable Objects and D1",
+	"type": "module",
+	"engines": {
+		"node": ">=24"
+	},
+	"workspaces": [
+		"packages/contracts",
+		"api",
+		"web",
+		"e2e"
+	],
+	"scripts": {
+		"setup": "npm install && npm run dev:keys",
+		"dev:keys": "node api/scripts/generate-dev-vars.mjs",
+		"db:migrate": "npm run db:migrate -w @trayek/api",
+		"db:reset": "node scripts/reset-local-state.mjs && npm run db:migrate",
+		"dev:api": "npm run dev -w @trayek/api",
+		"dev:web": "npm run dev -w @trayek/web",
+		"preview": "npm run build -w @trayek/web && npm run dev -w @trayek/api",
+		"seed": "node scripts/seed.mjs",
+		"lint": "biome check . && node scripts/check-dashes.mjs",
+		"lint:fix": "biome check --write .",
+		"format": "biome format --write .",
+		"typecheck": "npm run typecheck -w @trayek/contracts && npm run typecheck -w @trayek/api && npm run typecheck -w @trayek/web && npm run typecheck -w @trayek/e2e",
+		"test": "npm run test:api && npm run test:web",
+		"test:api": "npm run test -w @trayek/api",
+		"test:web": "npm run test -w @trayek/web",
+		"test:e2e": "npm run test -w @trayek/e2e",
+		"screenshots": "npm run screenshots -w @trayek/e2e",
+		"build": "npm run build -w @trayek/web && npm run build -w @trayek/api",
+		"ci": "npm run lint && npm run typecheck && npm run test && npm run build"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.5.15",
+		"@types/node": "24.19.2",
+		"typescript": "5.9.3"
+	}
+}

@@ -1,0 +1,48 @@
+{
+	"$schema": "../node_modules/wrangler/config-schema.json",
+	"name": "trayek-api",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-10-01",
+	"workers_dev": false,
+	"preview_urls": false,
+	"assets": {
+		"directory": "../web/dist",
+		"binding": "ASSETS",
+		"not_found_handling": "single-page-application",
+		"run_worker_first": ["/api/*", "/health"]
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "trayek",
+			"database_id": "00000000-0000-4000-8000-000000000000",
+			"migrations_dir": "migrations"
+		}
+	],
+	"durable_objects": {
+		"bindings": [
+			{ "name": "TRIP_INVENTORY", "class_name": "TripInventory" },
+			{ "name": "WAITING_ROOM", "class_name": "WaitingRoom" }
+		]
+	},
+	"migrations": [
+		{ "tag": "v1", "new_sqlite_classes": ["TripInventory"] },
+		{ "tag": "v2", "new_sqlite_classes": ["WaitingRoom"] }
+	],
+	"vars": {
+		"ENVIRONMENT": "development",
+		"DEMO_MODE": "true",
+		"LOG_LEVEL": "info",
+		"HOLD_TTL_SECONDS": "600",
+		"PAYMENT_MARGIN_SECONDS": "60",
+		"WEBHOOK_TOLERANCE_SECONDS": "300",
+		"ADMISSION_PASS_TTL_SECONDS": "900"
+	},
+	"observability": {
+		"enabled": true,
+		"logs": {
+			"enabled": true,
+			"invocation_logs": false
+		}
+	}
+}

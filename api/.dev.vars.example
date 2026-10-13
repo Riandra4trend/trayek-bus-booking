@@ -1,0 +1,4 @@
+# Copy to .dev.vars (git-ignored) or run "npm run dev:keys" to generate real local values.
+WEBHOOK_SECRET=replace-with-a-long-random-string
+TICKET_SIGNING_JWK={"kty":"OKP","crv":"Ed25519","x":"replace-me","d":"replace-me"}
+ADMISSION_SECRET=replace-with-another-long-random-string

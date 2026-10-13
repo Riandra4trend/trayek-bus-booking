@@ -1,0 +1,27 @@
+{
+	"name": "@trayek/api",
+	"version": "0.0.0",
+	"private": true,
+	"description": "Trayek API: Hono on Cloudflare Workers with D1 and one Durable Object per trip",
+	"type": "module",
+	"scripts": {
+		"dev": "wrangler dev --port 8787",
+		"db:migrate": "wrangler d1 migrations apply DB --local",
+		"build": "wrangler deploy --dry-run --outdir dist",
+		"typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
+		"test": "vitest run --maxWorkers=2"
+	},
+	"dependencies": {
+		"@mobily/ts-belt": "3.13.1",
+		"@trayek/contracts": "*",
+		"hono": "4.13.13",
+		"ts-pattern": "5.9.1",
+		"zod": "4.6.7"
+	},
+	"devDependencies": {
+		"@cloudflare/vitest-plugin": "1.4.0",
+		"@cloudflare/workers-types": "5.20261013.1",
+		"vitest": "4.1.11",
+		"wrangler": "4.149.0"
+	}
+}
